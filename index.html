@@ -272,19 +272,19 @@
             }
           }).addTo(map);
 
-          var searchControl = new L.Control.Search({
-            layer: L.layerGroup([pointLayer, polygonLayer]),
-            propertyName: 'Nom', // propriété utilisée pour la recherche
-            initial: false,
-            zoom: 1,
-            marker: false, // on ne veut pas ajouter un marqueur automatique
-            textPlaceholder: 'Rechercher un lieu...',
-            position: 'topleft',
-            moveToLocation: function (latlng, title, map) {
-              map.flyTo(latlng, 1, { duration: 0.8 });
-            }
-          });
-          map.addControl(searchControl);
+          // var searchControl = new L.Control.Search({
+          //   layer: L.layerGroup([pointLayer, polygonLayer]),
+          //   propertyName: 'Nom', // propriété utilisée pour la recherche
+          //   initial: false,
+          //   zoom: 1,
+          //   marker: false, // on ne veut pas ajouter un marqueur automatique
+          //   textPlaceholder: 'Rechercher un lieu...',
+          //   position: 'topleft',
+          //   moveToLocation: function (latlng, title, map) {
+          //     map.flyTo(latlng, 1, { duration: 0.8 });
+          //   }
+          // });
+          // map.addControl(searchControl);
 
 
           // Permet de reset les sélections lorsqu'on clique sur la carte
