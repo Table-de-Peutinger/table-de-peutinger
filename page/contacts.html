@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+    <meta name="description" content="Formulaire de contacte">
+    <link rel="shortcut icon" href="../src/faviconPeutinger.png" type="image/x-icon">
+    <link rel="stylesheet" href="../styles/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="../index.html" title="Page d'accueil">Page d'accueil</a></li>
+                <li><a href="project.html" title="Présentation du projet">Présentation du projet</a></li>
+                <li><a href="quisommesnous.html" title="Qui sommes nous&nbsp;?">Qui sommes nous&nbsp;?</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Nous contacter</h1>
+        <p>
+            <em>Dans le respect de la vie privée nous pratiquons une politique de confidentialité ou nous ne collectons,
+                stockons ni ne partageons vos données personnelles</em>
+        </p>
+            <!--Ici il faudrait rajouter un formulaire qui fonctionne pour les demandes d'ajout de fonctionalité, les bugs et les contributions-->
+            <form action="./submit_page" method="get" enctype="text/plain">
+                <fieldset id="contact">
+                    <div>
+                        <fieldset id="objet">
+                            <legend><strong>Objet&nbsp;:</strong></legend>
+                            <div>
+                                <label for="sujet">Sélectionner un sujet&nbsp;:</label>
+                                <select name="sujet" id="sujet" required>
+                                    <option value="">--Sélectionner un sujet--</option>
+                                    <option value="fonctionnalite">Demande d'ajout de fonctionnalité</option>
+                                    <option value="bug">Rapport de bug</option>
+                                    <option value="contribution">Contribution</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                                <br>
+                                <label for="commentaire">Commentaire (max 5000 caractères)&nbsp;:</label>
+                                <br>
+                                <textarea name="commentaire" id="commentaire" required rows="10" cols="50">
+                    </textarea>
+                            </div>
+                        </fieldset>
+                        <fieldset id="coordonnées">
+                            <Legend><strong>Coordonnées&nbsp;:</strong></Legend>
+                            <div id="gender">
+                                <input type="radio" name="gender" id="male" value="male">
+                                <label for="male">Monsieur</label>
+                                <input type="radio" name="gender" id="female" value="female">
+                                <label for="female">Madame</label>
+                                <input type="radio" name="gender" id="other" value="other">
+                                <label for="other">Autre</label>
+                            </div>
+                            <p>
+                                <label for="Nom"><strong>Nom&nbsp;:</strong></label>
+                                <br>
+                                <input type="text" name="Nom" id="Nom" autocomplete="family-name" required value
+                                    size="30" maxlength="254">
+                            </p>
+                            <p>
+                                <label for="Prénom"><strong>Prénom&nbsp;:</strong></label> 
+                                <br>
+                                <input type="text" name="Prénom" id="Prénom" autocomplete="given-name" value size="30"
+                                    maxlength="254">
+                            </p>
+                            <p>
+                                <label for="email"><strong>E-mail&nbsp;:</strong></label> 
+                                <br>
+                                <input type="email" name="email" id="email" autocomplete="email" required size="30"
+                                    maxlength="254">
+                            </p>
+                        </fieldset>
+                        <p>
+                            <button type="submit">Envoyer</button>
+                        </p>
+                    </div>
+                </fieldset>
+            </form>
+    </main>
+</body>
+
+</html>

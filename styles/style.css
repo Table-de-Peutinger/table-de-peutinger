@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;700&display=swap');
+html {
+  background-color: rgb(182, 182, 182);
+
+}
+
+html:before {
+  content: "";
+  position: fixed;
+  height: 300%;
+  width: 300%;
+  background-image: url("../src/Tabula_Peutingeriana_Miller.jpg");
+  background-position: center;
+  background-position-x: center;
+  background-position-y: center;
+  z-index: -1;
+  background-size: cover;
+  -webkit-filter: blur(4px);
+  -webkit-background-size: cover;
+  /* pour Chrome et Safari */
+  -moz-background-size: cover;
+  /* pour Firefox */
+  -o-background-size: cover;
+  /* pour Opera */
+  background-size: cover;
+  /* version standardisée */
+}
+
+h1 {
+  height: 750px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+nav {
+  background-color: rgb(255, 255, 255)
+}
+
+ul {
+  margin-left: 20px;
+  display: inline-block;
+}
+
+#map {
+  height: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CONTROLE FULLSCREEN */
+#map .leaflet-top.leaflet-right {
+  right: 10px !important;
+  left: auto !important;
+}
+#map .leaflet-control-fullscreen {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  left: auto !important;
+  z-index: 1000 !important;
+}
+#map .leaflet-control-fullscreen a {
+  margin-right: 0 !important;
+}
+
+/* POPUP PERSONALISÉ */
+.leaflet-popup {
+  margin-bottom: 20px;
+}
+.custom-popup .leaflet-popup-content-wrapper {
+  background-color: #ffffff;
+  color: #000;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.custom-popup .leaflet-popup-tip {
+  background-color: #ffffff;
+}
+
+/* SIDEBAR PERSONNALISÉE */
+.leaflet-sidebar {
+  bottom: 15px;
+  right: 10px;
+  max-height: 600px;
+  height: 100%;
+  max-width: 375px;
+  width:100%;
+  border-radius: 20px;
+  border:none;
+}
+.leaflet-sidebar > .leaflet-control {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px !important;
+  border: none !important;
+  box-shadow: #00000020 0px 0px 15px 2px !important;
+}
+#sidebar h2 {
+  color: #DC4818;
+  font-family: 'EB Garamond', serif;
+  font-size: 20px;
+  margin-bottom: 0px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+#sidebar h2::first-letter {
+  margin-bottom: 0.5rem;
+  font-size: 2em;
+  font-weight: 700;
+}
+.sidebar-description {
+  color: #333;
+  line-height: 1;
+  font-size: 0.95rem;
+}
+.sidebar-description p {
+  margin: 0 0 0.75rem;
+}
+
+/* POLICE TITRE POPUP */
+.custom-popup h2 {
+  color: #DC4818;
+  font-family: 'EB Garamond', serif;
+  font-size: 20px;
+  margin-bottom: 0px;
+  text-transform: uppercase;
+  text-align: center;
+}
+.custom-popup h2::first-letter {
+  font-size: 2em;
+  font-weight: 700;
+}
+
+/* OMBRE DES POINTS */
+.default-marker-shadow {
+  filter: drop-shadow(10px 10px 10px rgb(0, 0, 0));
+  transition: transform 0.2s ease, r 0.2s ease;
+  transform-origin: center center;
+}
+.active-marker-shadow {
+  filter: drop-shadow(20px 20px 20px rgba(0, 0, 0, 0.5));
+  transition: transform 0.2s ease, r 0.2s ease;
+  transform-origin: center center;
+}
+  
+
+footer {
+  color: rgb(190, 190, 190);
+  font-size: 15px;
+  background-color: rgb(33, 36, 38);
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: rgb(81, 86, 93);
+  box-sizing: border-box;
+  padding: 10px 10px 10px 10px;
+}
+
+p.author {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0px 0px 0px 0px;
+}
+
+p.copyright {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: auto;
+}
