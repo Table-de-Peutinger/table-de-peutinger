@@ -135,14 +135,14 @@
       let polygonLayer = null;
 
       // Charger le fichier polygon GeoJSON 
-      fetch('geojson/Ville.geojson')
+      fetch('geojson/polygon_layer.geojson')
         .then(response => response.json()) // Convertir la réponse en JSON
         .then(data => {
           // Ajouter l'objet GeoJSON à la carte
           polygonLayer = L.geoJSON(data, {
             onEachFeature: function (feature, layer) {
               // Ajouter une info-bulle
-              layer.bindPopup('<h2>' + feature.properties.Nom + '</h2> <br>' + 'Nom Latin: ' + feature.properties.Nom_latin + feature.properties.Pays + '<br>' + 'Nom Français: ' + feature.properties.Nom_fr,
+              layer.bindPopup('<h2>' + feature.properties.Nom + '</h2> <br>' + 'Nom Latin: ' + feature.properties.Nom_lat + feature.properties.Pays + '<br>' + 'Nom Français: ' + feature.properties.Nom_fr,
                 {
                   offset: [0, -50], // Ajustement de la position de la popup
                   className: 'custom-popup' // Style du Popup
@@ -166,7 +166,7 @@
                 //Afficher les informations dans la sidebar
                 sidebarTitle.textContent = feature.properties.Nom;
                 const sidebarDescription = document.querySelector('#sidebar-description');
-                sidebarDescription.innerHTML = '<p><strong>Nom latin :</strong> ' + feature.properties.Nom_latin + '</p>' +
+                sidebarDescription.innerHTML = '<p><strong>Nom latin :</strong> ' + feature.properties.Nom_lat + '</p>' +
                   '<p><strong>Nom français :</strong> ' + feature.properties.Nom_fr + '</p>' +
                   '<p><strong>Pays :</strong> ' + feature.properties.Pays + '</p>' +
                   '<p><strong>Nature :</strong> ' + feature.properties.Nature + '</p>';
@@ -218,7 +218,7 @@
             },
             onEachFeature: function (feature, layer) {
               // Popup
-              layer.bindPopup('<h2>' + feature.properties.Nom + '</h2> <br>' + 'Nom Latin: ' + feature.properties.Nom_Lat + feature.properties.Pays + '<br>' + 'Nom Français: ' + feature.properties.Nom_fr,
+              layer.bindPopup('<h2>' + feature.properties.Nom + '</h2> <br>' + 'Nom Latin: ' + feature.properties.Nom_lat + feature.properties.Pays + '<br>' + 'Nom Français: ' + feature.properties.Nom_fr,
                 {
                   offset: [0, -15],
                   className: 'custom-popup'
@@ -239,7 +239,7 @@
                 map.flyTo(this.getLatLng(), 1, { duration: 0.8 }); //Varier la vitesse du zoom
                 sidebarTitle.textContent = feature.properties.Nom;
                 const sidebarDescription = document.querySelector('#sidebar-description');
-                sidebarDescription.innerHTML = '<p><strong>Nom latin :</strong> ' + feature.properties.Nom_Lat + '</p>' +
+                sidebarDescription.innerHTML = '<p><strong>Nom latin :</strong> ' + feature.properties.Nom_lat + '</p>' +
                   '<p><strong>Nom français :</strong> ' + feature.properties.Nom_fr + '</p>' +
                   '<p><strong>Pays :</strong> ' + feature.properties.Pays + '</p>';
                 sidebar.show();
