@@ -18,25 +18,16 @@
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <!--PLUGIN LEAFLET SIDEBAR CSS-->
   <link rel="stylesheet" href="plugins/sidebar/L.Control.Sidebar.css">
-  <!--PLUGIN LEAFLET EASYBUTTON CSS-->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.css">
   <!--PLUGIN LEAFLET FULLSCREEN CSS-->
   <link rel="stylesheet" href="https://unpkg.com/leaflet.fullscreen/dist/Control.FullScreen.css">
-  <!-- PLUGIN LEAFLET SEARCH CSS-->
-  <link rel="stylesheet" href="plugins\leaflet-search-master\src\leaflet-search.css">
 
   <!--Appel Leaflet API-->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <!--PLUGIN LEAFLET SIDEBAR JS-->
   <script src="plugins/sidebar/L.Control.Sidebar.js"></script>
-  <!--PLUGIN LEAFLET EASY BUTTON JS-->
-  <script src="https://cdn.jsdelivr.net/npm/leaflet-easybutton@2/src/easy-button.js"></script>
   <!--PLUGIN LEAFLET FULLSCREEN JS-->
   <script src="https://unpkg.com/leaflet.fullscreen/dist/Control.FullScreen.umd.js"></script>
-  <!--PLUGIN LEAFLET SEARCH JS-->
-  <script src="plugins\leaflet-search-master\src\leaflet-search.js"></script>
-
 </head>
 
 <body>
@@ -78,7 +69,7 @@
 
     <!-- Script de la carte-->
     <script>
-      var map = L.map('map', {
+      const map = L.map('map', {
         crs: L.CRS.Simple,
         preferCanvas: true,
         minZoom: -4.70,
@@ -86,10 +77,10 @@
       });
 
       // Sert à régler les limites de la cartes et à définir le système d'unité cartographique en pixels (y, x)
-      var bounds = [[0, 0], [2953, 46380]];
+      const bounds = [[0, 0], [2953, 46380]];
 
       // Ajoute la source du fond de carte en format non-géographique
-      var image = L.imageOverlay('src/Tabula_Peutingeriana_Miller.jpg', bounds)
+      const image = L.imageOverlay('src/Tabula_Peutingeriana_Miller.jpg', bounds)
         .addTo(map);
       map.fitBounds(bounds);
 
@@ -100,7 +91,7 @@
         titleCancel: 'Quitter le mode plein écran', // change the title of the button when fullscreen is on, default Exit Full Screen
         content: null, // change the content of the button, can be HTML, default null
         forceSeparateButton: true, // force separate button to detach from zoom buttons, default false
-        forcePseudoFullscreen: true, // force use of pseudo full screen even if full screen API is available, default false
+        forcePseudoFullscreen: false, // force use of pseudo full screen even if full screen API is available, default false
         fullscreenElement: false // Dom element to render in full screen, false by default, fallback to map._container
       }).addTo(map);
 
@@ -272,21 +263,6 @@
             }
           }).addTo(map);
 
-          // var searchControl = new L.Control.Search({
-          //   layer: L.layerGroup([pointLayer, polygonLayer]),
-          //   propertyName: 'Nom', // propriété utilisée pour la recherche
-          //   initial: false,
-          //   zoom: 1,
-          //   marker: false, // on ne veut pas ajouter un marqueur automatique
-          //   textPlaceholder: 'Rechercher un lieu...',
-          //   position: 'topleft',
-          //   moveToLocation: function (latlng, title, map) {
-          //     map.flyTo(latlng, 1, { duration: 0.8 });
-          //   }
-          // });
-          // map.addControl(searchControl);
-
-
           // Permet de reset les sélections lorsqu'on clique sur la carte
           map.on('click', function () {
             if (selectedPoint) {  //Condition pour les points
@@ -303,15 +279,6 @@
           // Gère le controle de la visibilité des points en fonction du zoom
           updatePointVisibility();
           map.on('zoomend', updatePointVisibility);
-
-
-          // Gère le comportement du scroll de la page en mode plein écran
-          map.on('enterFullscreen', function () {
-            document.body.style.overflow = 'hidden';
-          });
-          map.on('exitFullscreen', function () {
-            document.body.style.overflow = 'auto';
-          });
 
           map.attributionControl.addAttribution('Dorian Antoine © 2026 - v.0.1');  // Ajoute une attribution personnalisée
         });

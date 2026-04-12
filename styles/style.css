@@ -34,7 +34,7 @@ h1 {
 }
 
 nav {
-  background-color: rgb(255, 255, 255)
+  background-color: rgb(180, 37, 37)
 }
 
 ul {
@@ -49,7 +49,7 @@ ul {
   justify-content: center;
 }
 
-/* CONTROLE FULLSCREEN */
+/* VERROUILLAGE BOUTON FULLSCREEN A DROITE */
 #map .leaflet-top.leaflet-right {
   right: 10px !important;
   left: auto !important;
@@ -61,8 +61,11 @@ ul {
   left: auto !important;
   z-index: 1000 !important;
 }
-#map .leaflet-control-fullscreen a {
-  margin-right: 0 !important;
+
+/* VERROUILLAGE DE L'ATTRIBUTION EN BAS A DROITE */
+.leaflet-bottom.leaflet-right {
+    width: auto !important;
+    right: 0 !important;
 }
 
 /* POPUP PERSONALISÉ */
@@ -75,7 +78,7 @@ ul {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
-.custom-popup .leaflet-popup-tip {
+.custom-popup .leaflet-popup-tip { 
   background-color: #ffffff;
 }
 
