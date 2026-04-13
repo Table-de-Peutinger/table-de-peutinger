@@ -166,10 +166,13 @@
                 //Afficher les informations dans la sidebar
                 sidebarTitle.textContent = feature.properties.Nom;
                 const sidebarDescription = document.querySelector('#sidebar-description');
-                sidebarDescription.innerHTML = '<p><strong>Nom latin :</strong> ' + feature.properties.Nom_lat + '</p>' +
-                  '<p><strong>Nom français :</strong> ' + feature.properties.Nom_fr + '</p>' +
-                  '<p><strong>Pays :</strong> ' + feature.properties.Pays + '</p>' +
-                  '<p><strong>Nature :</strong> ' + feature.properties.Nature + '</p>';
+                function getDescription(text) {
+                  if (!text || text === "NULL" || text.trim() === "") {
+                    return "Aucune description n’est disponible pour cette entité." + "<br>" + "<br>"+"Aidez-nous à améliorer cette carte en contribuant à son enrichissement. Veuillez cliquer sur le lien ci-dessous pour nous envoyer un message." + "<br>"+"<br> Dorian ANTOINE pour l'équipe de développement" + "<br>" + "<br><a href='page/contacts.html' title='Contactez-nous'>Contactez-nous</a>";
+                  }
+                  return text;
+                }
+                sidebarDescription.innerHTML = `<p>${ getDescription(feature.properties.desc) }</p>`;
                 sidebar.show();
               });
               // Changer la couleur du polygone au survol de la souris
@@ -239,9 +242,13 @@
                 map.flyTo(this.getLatLng(), 1, { duration: 0.8 }); //Varier la vitesse du zoom
                 sidebarTitle.textContent = feature.properties.Nom;
                 const sidebarDescription = document.querySelector('#sidebar-description');
-                sidebarDescription.innerHTML = '<p><strong>Nom latin :</strong> ' + feature.properties.Nom_lat + '</p>' +
-                  '<p><strong>Nom français :</strong> ' + feature.properties.Nom_fr + '</p>' +
-                  '<p><strong>Pays :</strong> ' + feature.properties.Pays + '</p>';
+                function getDescription(text) {
+                  if (!text || text === "NULL" || text.trim() === "") {
+                    return "Aucune description n’est disponible pour cette entité." + "<br>" + "<br>"+"Aidez-nous à améliorer cette carte en contribuant à son enrichissement. Veuillez cliquer sur le lien ci-dessous pour nous envoyer un message." + "<br>"+"<br> Dorian ANTOINE pour l'équipe de développement" + "<br>" + "<br><a href='page/contacts.html' title='Contactez-nous'>Contactez-nous</a>";
+                  }
+                  return text;
+                }
+                sidebarDescription.innerHTML = `<p>${ getDescription(feature.properties.desc) }</p>`;
                 sidebar.show();
               });
 
