@@ -8,24 +8,35 @@
     <meta name="description" content="Formulaire de contacte">
     <link rel="shortcut icon" href="../src/faviconPeutinger.png" type="image/x-icon">
     <link rel="stylesheet" href="../styles/style.css">
-    
+
     <!-- SERVICE EMAILJS -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script type="text/javascript">
-        (function() {
+        (function () {
             // https://dashboard.emailjs.com/admin/account
             emailjs.init({
-              publicKey: "QCuxNOB5q8VI_jLUG",
+                publicKey: "QCuxNOB5q8VI_jLUG",
             });
         })();
     </script>
     <script type="text/javascript">
-        window.onload = function() {
-            document.getElementById('contact-form').addEventListener('submit', function(event) {
+        window.onload = function () {
+            document.getElementById('contact-form').addEventListener('submit', function (event) {
                 event.preventDefault();
                 // these IDs from the previous steps
                 emailjs.sendForm('service_tk8w4kn', 'template_hkhq1so', this)
                     .then(() => {
+                        // Affiche l’overlay
+                        document.getElementById("success-overlay").style.display = "flex";
+
+                        // Reset du formulaire
+                        this.reset();
+
+                        // Cache l’overlay après 2 secondes
+                        setTimeout(() => {
+                            document.getElementById("success-overlay").style.display = "none";
+                        }, 2000);
+                        
                         console.log('SUCCESS!');
                     }, (error) => {
                         console.log('FAILED...', error);
@@ -68,10 +79,10 @@
             <label for="sujet"><strong>Sujet&nbsp;:</strong></label>
             <select name="sujet" id="sujet" required>
                 <option value="">--Sélectionner un sujet--</option>
-                <option value="fonctionnalite">Demande d'ajout de fonctionnalité</option>
-                <option value="bug">Rapport de bug</option>
-                <option value="contribution">Contribution</option>
-                <option value="autre">Autre</option>
+                <option value="Demande d'ajout de fonctionnalité">Demande d'ajout de fonctionnalité</option>
+                <option value="Rapport de bug">Rapport de bug</option>
+                <option value="Contribution">Contribution</option>
+                <option value="Autre">Autre</option>
             </select>
             <label for="commentaire"><strong>Commentaire&nbsp;:</strong></label>
             <textarea name="commentaire" id="commentaire" required rows="10" cols="30" maxlength="5000"></textarea>
@@ -91,6 +102,11 @@
         </form>
         <p class="request_message"><strong>Message envoyé</strong></p>
     </main>
+    <div id="success-overlay">
+        <div class="success-circle">
+            ✓
+        </div>
+    </div>
 </body>
 
 </html>
