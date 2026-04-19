@@ -8,9 +8,34 @@
     <meta name="description" content="Formulaire de contacte">
     <link rel="shortcut icon" href="../src/faviconPeutinger.png" type="image/x-icon">
     <link rel="stylesheet" href="../styles/style.css">
+    
+    <!-- SERVICE EMAILJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // https://dashboard.emailjs.com/admin/account
+            emailjs.init({
+              publicKey: "QCuxNOB5q8VI_jLUG",
+            });
+        })();
+    </script>
+    <script type="text/javascript">
+        window.onload = function() {
+            document.getElementById('contact-form').addEventListener('submit', function(event) {
+                event.preventDefault();
+                // these IDs from the previous steps
+                emailjs.sendForm('service_tk8w4kn', 'template_hkhq1so', this)
+                    .then(() => {
+                        console.log('SUCCESS!');
+                    }, (error) => {
+                        console.log('FAILED...', error);
+                    });
+            });
+        }
+    </script>
 </head>
 
-<body>
+<body class="contact-body" id="contact-body">
     <header>
         <nav>
             <ul>
@@ -21,69 +46,50 @@
         </nav>
     </header>
 
-    <main>
-        <h1>Nous contacter</h1>
-        <p>
-            <em>Dans le respect de la vie privée nous pratiquons une politique de confidentialité ou nous ne collectons,
-                stockons ni ne partageons vos données personnelles</em>
-        </p>
-            <!--Ici il faudrait rajouter un formulaire qui fonctionne pour les demandes d'ajout de fonctionalité, les bugs et les contributions-->
-            <form action="./submit_page" method="get" enctype="text/plain">
-                <fieldset id="contact">
-                    <div>
-                        <fieldset id="objet">
-                            <legend><strong>Objet&nbsp;:</strong></legend>
-                            <div>
-                                <label for="sujet">Sélectionner un sujet&nbsp;:</label>
-                                <select name="sujet" id="sujet" required>
-                                    <option value="">--Sélectionner un sujet--</option>
-                                    <option value="fonctionnalite">Demande d'ajout de fonctionnalité</option>
-                                    <option value="bug">Rapport de bug</option>
-                                    <option value="contribution">Contribution</option>
-                                    <option value="autre">Autre</option>
-                                </select>
-                                <br>
-                                <label for="commentaire">Commentaire (max 5000 caractères)&nbsp;:</label>
-                                <br>
-                                <textarea name="commentaire" id="commentaire" required rows="10" cols="50">
-                    </textarea>
-                            </div>
-                        </fieldset>
-                        <fieldset id="coordonnées">
-                            <Legend><strong>Coordonnées&nbsp;:</strong></Legend>
-                            <div id="gender">
-                                <input type="radio" name="gender" id="male" value="male">
-                                <label for="male">Monsieur</label>
-                                <input type="radio" name="gender" id="female" value="female">
-                                <label for="female">Madame</label>
-                                <input type="radio" name="gender" id="other" value="other">
-                                <label for="other">Autre</label>
-                            </div>
-                            <p>
-                                <label for="Nom"><strong>Nom&nbsp;:</strong></label>
-                                <br>
-                                <input type="text" name="Nom" id="Nom" autocomplete="family-name" required value
-                                    size="30" maxlength="254">
-                            </p>
-                            <p>
-                                <label for="Prénom"><strong>Prénom&nbsp;:</strong></label> 
-                                <br>
-                                <input type="text" name="Prénom" id="Prénom" autocomplete="given-name" value size="30"
-                                    maxlength="254">
-                            </p>
-                            <p>
-                                <label for="email"><strong>E-mail&nbsp;:</strong></label> 
-                                <br>
-                                <input type="email" name="email" id="email" autocomplete="email" required size="30"
-                                    maxlength="254">
-                            </p>
-                        </fieldset>
-                        <p>
-                            <button type="submit">Envoyer</button>
-                        </p>
-                    </div>
-                </fieldset>
-            </form>
+    <main class="contact-main" id="contact-main">
+        <h1></h1>
+        <form id=contact-form>
+            <h2>Nous Contacter ? </h2>
+            <h3>Merci de nous laisser vos coordonées</h3>
+            <div id="gender" class="gender">
+                <input type="radio" name="gender" id="male" value="M.">
+                <label for="male">Monsieur</label>
+                <input type="radio" name="gender" id="female" value="Mme.">
+                <label for="female">Madame</label>
+                <input type="radio" name="gender" id="other" value="Autre.">
+                <label for="other">Autre</label>
+            </div>
+            <label for="nom"><strong>Nom&nbsp;:</strong></label>
+            <input type="text" name="nom" id="nom" required>
+            <label for="prenom"><strong>Prénom&nbsp;:</strong></label>
+            <input type="text" name="prenom" id="prenom">
+            <label for="email"><strong>E-mail&nbsp;:</strong></label>
+            <input type="email" name="email" id="email" required>
+            <label for="sujet"><strong>Sujet&nbsp;:</strong></label>
+            <select name="sujet" id="sujet" required>
+                <option value="">--Sélectionner un sujet--</option>
+                <option value="fonctionnalite">Demande d'ajout de fonctionnalité</option>
+                <option value="bug">Rapport de bug</option>
+                <option value="contribution">Contribution</option>
+                <option value="autre">Autre</option>
+            </select>
+            <label for="commentaire"><strong>Commentaire&nbsp;:</strong></label>
+            <textarea name="commentaire" id="commentaire" required rows="10" cols="30" maxlength="5000"></textarea>
+            <p class="contact-counter-text"><small class="counter">5000</small><small> Caractères restants</small></p>
+            <script>
+                const input = document.querySelector('textarea');
+                const counter = document.querySelector('.counter');
+                let counterContent = Number(counter.textContent);
+
+                input.addEventListener('keyup', () => {
+                    counter.innerHTML = counterContent - input.value.length;
+                }); 
+            </script>
+            <button type="submit">Envoyer</button>
+            <p class="confid"><em>Dans le respect de votre vie privée nous ne partageons pas vos
+                    données personnelles à des fins spéculatives ou commerciales.</em></p>
+        </form>
+        <p class="request_message"><strong>Message envoyé</strong></p>
     </main>
 </body>
 
