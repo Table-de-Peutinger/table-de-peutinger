@@ -26,21 +26,29 @@
                 // these IDs from the previous steps
                 emailjs.sendForm('service_tk8w4kn', 'template_hkhq1so', this)
                     .then(() => {
+                        const overlay = document.getElementById("success-overlay");
+
                         // Affiche l’overlay
-                        document.getElementById("success-overlay").style.display = "flex";
+                        overlay.style.display = "flex";
 
                         // Reset du formulaire
                         this.reset();
 
-                        // Cache l’overlay après 2 secondes
+                        // Disparition progressive
                         setTimeout(() => {
-                            document.getElementById("success-overlay").style.display = "none";
+                            overlay.style.animation = "fadeOut 0.5s ease-out forwards";
+                        }, 1500);
+
+                        // Cache après l’animation
+                        setTimeout(() => {
+                            overlay.style.display = "none";
+                            overlay.style.animation = "fadeIn 0.3s ease-out forwards"; // reset animation
                         }, 2000);
-                        
-                        console.log('SUCCESS!');
-                    }, (error) => {
-                        console.log('FAILED...', error);
-                    });
+                    })
+
+                console.log('SUCCESS!');
+            }, (error) => {
+                console.log('FAILED...', error);
             });
         }
     </script>
@@ -100,13 +108,16 @@
             <p class="confid"><em>Dans le respect de votre vie privée nous ne partageons pas vos
                     données personnelles à des fins spéculatives ou commerciales.</em></p>
         </form>
-        <p class="request_message"><strong>Message envoyé</strong></p>
     </main>
+
+    <!-- SUCESS OVERLAY APRES VALIDATION MAIL -->
     <div id="success-overlay">
-        <div class="success-circle">
-            ✓
+        <div class="success-box">
+            <div class="success-circle">✓</div>
+            <p class="success-text">Message envoyé avec succès</p>
         </div>
     </div>
+
 </body>
 
 </html>
