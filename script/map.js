@@ -3,6 +3,8 @@
         preferCanvas: true,
         minZoom: -4.70,
         maxZoom: 1,
+        zoomDelta: 1,
+        zoomSnap: 0.05,
       });
 
       // Sert à régler les limites de la cartes et à définir le système d'unité cartographique en pixels (y, x)
@@ -127,7 +129,7 @@
 
       function updatePointVisibility() {
         const zoom = map.getZoom();
-        const seuil = -1; // ajuste selon ton besoin
+        const seuil = -2; // ajuste selon ton besoin
         if (zoom < seuil) {
           if (map.hasLayer(pointLayer)) {
             map.removeLayer(pointLayer);

@@ -387,13 +387,6 @@ footer {
   padding: 10px 10px 10px 10px;
 }
 
-.newsletter-container{
-  text-align: center;
-  justify-content: center;
-  box-sizing: border-box;
-  padding: 24px 16px 24px 16px;
-}
-
 .credit {
   display: flex;
   justify-content: center;
