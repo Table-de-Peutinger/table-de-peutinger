@@ -8,7 +8,7 @@
   font-family: 'Roboto', sans-serif;
 }
 
-html:before {
+/* html:before {
   content: "";
   position: fixed;
   height: 300%;
@@ -22,13 +22,13 @@ html:before {
   -webkit-filter: blur(4px);
   -webkit-background-size: cover;
   /* pour Chrome et Safari */
-  -moz-background-size: cover;
+  /* -moz-background-size: cover; */
   /* pour Firefox */
-  -o-background-size: cover;
+  /* -o-background-size: cover; */
   /* pour Opera */
-  background-size: cover;
+  /* background-size: cover; */
   /* version standardisée */
-}
+/* } */
 
 h1 {
   height: 750px;
@@ -48,11 +48,10 @@ ul {
 }
 
 #map {
-  height: 85vh;
+  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 5px;
 }
 
 /* VERROUILLAGE BOUTON FULLSCREEN A DROITE */
@@ -91,17 +90,56 @@ ul {
 
 /* --- CONTAINER SIDEBAR --- */
 .leaflet-sidebar {
-  bottom: 17px;
-  right: 15px;
-  max-height: 75vh;
+  bottom: 20px;
+  max-height: 706px;
   height: 100%;
-  max-width: 350px;
+  max-width: 370px;
   width: 100%;
+}
+
+/* RESPONSIVE - Écrans larges (1200px+) */
+@media (min-width: 1200px) {
+  .leaflet-sidebar {
+    max-width: 370px;
+    max-height: 706px;
+  }
+}
+
+/* RESPONSIVE - Écrans tablette (768px à 1199px) */
+@media (min-width: 641px) and (max-width: 991px) {
+  .leaflet-sidebar {
+    max-width: 280px;
+    max-height: 706px;
+  }
+}
+
+/* RESPONSIVE - Très petits écrans (640px et moins) - Sidebar EN BAS */
+@media (max-width: 640px) {
+  .leaflet-sidebar {
+    /* Repositionne la sidebar en bas */
+    right: auto !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    top: auto !important;
+    
+    /* Adapte les dimensions */
+    width: 100% !important;
+    max-width: 100%;
+    height: auto !important;
+    max-height: 35vh; /* 35% de la hauteur d'écran */
+    border-radius: 18px 18px 0 0; /* Coins arrondis en haut uniquement */
+  }
+
+  /* Ajuste le contenu scrollable pour les petits écrans */
+  #sidebar-description {
+    max-height: 20vh;
+    padding: 10px 15px;
+  }
 }
 
 #sidebar {
   background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(12px);
   border-radius: 18px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
@@ -160,7 +198,7 @@ ul {
   padding-bottom: 15px;
   padding-left: 15px;
   padding-right: 15px;
-  max-height: 475px;
+  max-height: 600px;
   font-size: 1rem;
   line-height: 1.4;
   color: #333;

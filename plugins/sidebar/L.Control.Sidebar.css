@@ -5,7 +5,13 @@
   -moz-box-sizing: border-box;
   box-sizing: border-box;
   padding: 10px;
-  z-index: 2000; }
+  z-index: 2000;
+  pointer-events: none;
+}
+
+.leaflet-sidebar.visible {
+  pointer-events: auto;
+}
   .leaflet-sidebar.left {
     left: -500px;
     transition: left 0.5s, width 0.5s;
@@ -17,7 +23,7 @@
     transition: right 0.5s, width 0.5s;
     padding-left: 0; }
     .leaflet-sidebar.right.visible {
-      right: 0; }
+    right: 10px; }
   .leaflet-sidebar > .leaflet-control {
     height: 100%;
     width: 100%;
@@ -81,20 +87,22 @@
         right: 460px; } }
   .leaflet-sidebar .close {
     position: absolute;
-    right: 20px;
-    top: 20px;
+    right: 25px;
+    top: 25px;
     width: 31px;
     height: 31px;
-    color: #333;
+    color: #4b4b4b;
     font-size: 25px;
-    line-height: 1em;
+    line-height: 1.25em;
     text-align: center;
     background: transparent;
-    -webkit-border-radius: 16px;
-    border-radius: 16px;
+    -webkit-border-radius: 7px;
+    border-radius: 7px;
     cursor: pointer;
     z-index: 1000; }
 
+  .leaflet-sidebar .close:hover{
+    background: rgba(160, 160, 160, 0.1); }
 .leaflet-left {
   transition: left 0.5s; }
 
