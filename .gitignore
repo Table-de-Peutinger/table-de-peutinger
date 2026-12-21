@@ -1,0 +1,33 @@
+# Image source de 40 Mo : voir scripts/fetch-tabula.sh
+legacy/src/Tabula_Peutingeriana_Miller.jpg*
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Node / Astro
+node_modules/
+dist/
+.astro/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Terraform (.terraform.lock.hcl est versionné)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.example.tfvars
+
+# Systèmes et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

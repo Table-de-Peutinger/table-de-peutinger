@@ -1,0 +1,14 @@
+# Relecteurs demandés automatiquement. Un seul motif par ligne.
+
+/frontend/          @Nospiel-code
+/contracts/         @Nospiel-code
+
+/data/              @DodoRmeur1
+/legacy/            @DodoRmeur1
+
+/api/               @gasilovskidavid
+/db/                @gasilovskidavid
+/crawlers/          @gasilovskidavid
+/contracts/         @gasilovskidavid
+/infra/             @gasilovskidavid
+/.github/           @gasilovskidavid
