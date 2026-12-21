@@ -66,7 +66,7 @@
       let polygonLayer = null;
 
       // Charger le fichier polygon GeoJSON 
-      fetch('geojson/polygon_layer.geojson')
+      fetch('../data/positions/polygon_layer.geojson')
         .then(response => response.json()) // Convertir la réponse en JSON
         .then(data => {
           // Ajouter l'objet GeoJSON à la carte
@@ -142,7 +142,7 @@
       }
 
       // Charger le fichier point GeoJSON
-      fetch('geojson/point_layer.geojson')
+      fetch('../data/positions/point_layer.geojson')
         .then(response => response.json())
         .then(data => {
           pointLayer = L.geoJSON(data, {
